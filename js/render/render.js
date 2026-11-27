@@ -1,3 +1,4 @@
+import {getProductsCacheData, saveCache} from '../cache/cache.js'
 import { GetGoldData, GetSilverData, GetMetalHistory } from "../services/metals-service.js";
 import {getFavoritesProductsData, LoadData, LoadProductsToState, UpdateGoldPrice, UpdateSelectedCurrency, UpdateSilverPrice } from "../storage.js";
 import { renderLineChart, CalculateChartCoordinates } from "../charts.js";
@@ -133,12 +134,20 @@ export async function renderProductsPage()
             
             empty_search.classList.remove('hidden')
         }
-    } catch (error) {
-        console.log(error);
+        saveCache()
+    } catch (error) {        
         if (error.type == 'network')
         {
-            loading_state.classList.add('hidden')
-            network_failed.classList.remove('hidden')
+            const cache = loadProductsFromCache()
+            if(cache.isValid)
+            {
+                renderOfflineState_products(cache.data.products)
+            }
+            else
+            {
+                loading_state.classList.add('hidden')
+                network_failed.classList.remove('hidden')
+            }
         }
         else {
             loading_state.classList.add('hidden')
@@ -146,4 +155,37 @@ export async function renderProductsPage()
         }
     }
 
+}
+export function loadProductsFromCache()
+{
+    const report = {
+        isValid : false,
+        data: null
+    }
+    const cacheData = getProductsCacheData()
+    
+    const currentDate = new Date().getTime()
+    
+    if (cacheData == null || currentDate - (cacheData.createdAt_tstamp + (5*60*1000) ) > 0) {
+        return report
+    }
+    else
+    {
+        report.isValid = true
+        report.data = cacheData 
+        return report
+    }
+    
+}
+
+function renderOfflineState_products(products)
+{
+    if (products.length == 0) {
+        catalogue_empty.classList.remove('hidden')
+    }
+    else
+    {
+        LoadProductsToState(products)
+        LoadProducts()
+    }
 }
