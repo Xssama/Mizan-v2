@@ -76,7 +76,7 @@ async function LoadHistory(symbol='xau', range='') {
         renderLineChart(chart_element, PointsCoordinates.pointsCorrdinates)
         history_status_p.textContent = ""
         history_status_p.className = "loading"
-    
+        
     } catch (error) {
         history_status_p.textContent = "Une erreur est survenue de notre côté."
         history_status_p.className = "error"
@@ -99,6 +99,8 @@ const network_failed = document.getElementById('network-failed')
 const empty_search = document.getElementById('empty-search')
 const catalogue_empty = document.getElementById('catalogue-empty')
 const other_errors = document.getElementById('other-errors')
+const offline_banner = document.getElementById('offline-banner')
+
 function hideAllMessages()
 {
     loading_state.classList.add('hidden')
@@ -121,6 +123,7 @@ export async function renderProductsPage()
     loading_state.classList.remove('hidden')
     try {
         const products = await getProducts()
+        state.isOffline = false
         getFavoritesProductsData()
         if (products.length == 0) {
             loading_state.classList.add('hidden')
@@ -138,6 +141,7 @@ export async function renderProductsPage()
     } catch (error) {        
         if (error.type == 'network')
         {
+            state.isOffline = true
             const cache = loadProductsFromCache()
             if(cache.isValid)
             {
@@ -153,6 +157,9 @@ export async function renderProductsPage()
             loading_state.classList.add('hidden')
             other_errors.classList.remove('hidden')
         }
+    }
+    finally {
+        updateOfllineUi()
     }
 
 }
@@ -186,6 +193,32 @@ function renderOfflineState_products(products)
     else
     {
         LoadProductsToState(products)
+        getFavoritesProductsData()
         LoadProducts()
+    }
+}
+
+function updateOfllineUi()
+{
+    if (state.isOffline) {
+        offline_banner.classList.remove('hidden')
+        document.querySelectorAll('.add-product').forEach(function(btn){
+            btn.disabled = true
+        })
+        document.querySelectorAll('button[data-action="delete-product"], button[data-action="edit-product"]').forEach(function(btn){
+            btn.disabled = true
+            
+        })
+
+    }
+    else{
+        offline_banner.classList.add('hidden')
+        document.querySelectorAll('.add-product').forEach(function(btn){
+            btn.disabled = false
+        })
+        document.querySelectorAll('button[data-action="delete-product"], button[data-action="edit-product"]').forEach(function(btn){
+            btn.disabled = false
+            
+        })
     }
 }
