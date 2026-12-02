@@ -24,6 +24,28 @@
     </header>
     <main>
         <section class="px-3 my-2 border border-gray-200 rounded-xl py-3 mx-1">
+            <div id="offline-banner" class="hidden mb-5 rounded-lg border border-orange-200 bg-orange-50 p-4">
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-wifi-slash text-orange-600 mt-1"></i>
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-orange-900">
+                            Mode hors ligne
+                        </h3>
+                    
+                        <p class="mt-1 text-sm text-orange-800">
+                            Le serveur est inaccessible. Nous affichons les dernières
+                            données enregistrées localement. Les modifications du
+                            catalogue sont désactivées.
+                        </p>
+                    
+                        <button class="retry-network-error mt-3 rounded-lg bg-orange-600 px-4 py-2 text-sm
+                            font-medium text-white hover:bg-orange-700">
+                            <i class="fa-solid fa-rotate-right mr-1"></i>
+                            Réessayer
+                        </button>
+                    </div>
+                </div>
+            </div>
             <div class="flex justify-between">
                 <h2 class="text-xl font-semibold">Produits</h2>
                 <button class="add-product text-lg font-semibold border-2 border-violet-300 px-3 rounded-2xl bg-violet-100 hover:bg-violet-300 text-indigo-600">
@@ -85,7 +107,7 @@
                 <img src="./images/network-failed-icon.png" alt="connexion impossible icon" class="w-1/5">
                 <p class="text-2xl font-semibold text-text">Impossible de charger les produits</p>
                 <p class="w-8/12 text-center text-muted">Une erreur est survenue lors de la récupération du catalogue. Vérifiez votre connexion et réessayez.</p>
-                <button id="retry-network-error" class="text-xl border px-4 py-2 font-semibold rounded-lg border-gray-200 hover:bg-gray-400 focus:bg-black/80 focus:text-white"><i class="fa-solid fa-arrows-rotate"></i>  Réessayer</button>
+                <button class="retry-network-error text-xl border px-4 py-2 font-semibold rounded-lg border-gray-200 hover:bg-gray-400 focus:bg-black/80 focus:text-white"><i class="fa-solid fa-arrows-rotate"></i>  Réessayer</button>
                 <p class="text-center text-sm text-muted">Erreur : connexion impossible</p>
             </div>
             <!-- loading products -->

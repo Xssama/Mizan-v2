@@ -3,6 +3,7 @@ import { addProductToStorage, deleteProductFromStorage, updateProductInStorage }
 import { updateProductInState, addProductToState, getProductByIdFromState,isProductFavorite, changeProductFavoriteStatus, deleteProductfromState } from '../storage.js'
 import { state } from '../state.js'
 import { showConfirmationDialog } from "../confirmation.js";
+import { saveCache } from '../cache/cache.js';
 
 const product_template = document.getElementById('product-template')
 
@@ -180,7 +181,9 @@ export async function addProduct(update=false)
         {
             const response = await addProductToStorage(product)
             addProductToState(response)
+            
         }
+        saveCache()
         return true
     } catch (error) {
         if (error.type == "network") {
@@ -195,9 +198,6 @@ export async function addProduct(update=false)
     }
 }
 
-export async function updateProduct() {
-    
-}
 export async function deleteProduct(productID) {
     const confirm = await showConfirmationDialog({title: 'confirmation de suppression',
         message: 'Voulez-vous vraiment supprimer ce produit ?',
@@ -213,6 +213,7 @@ export async function deleteProduct(productID) {
             if (isProductFavorite(productID)) {
                 changeProductFavoriteStatus(productID)
             }
+            saveCache()
         } catch (error) {
             console.log(error);
             

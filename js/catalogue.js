@@ -3,8 +3,11 @@ import { renderProductsPage, LoadProducts } from "./render/render.js";
 import { state } from "./state.js";
 import { getFilters, setFilters, changeProductFavoriteStatus, deleteProductfromState } from "./storage.js";
 
-const retry_network_error_btn = document.getElementById('retry-network-error')
-retry_network_error_btn.addEventListener('click', renderProductsPage)
+const retry_network_error_btns = document.querySelectorAll('.retry-network-error')
+
+retry_network_error_btns.forEach((function(btn){
+    btn.addEventListener('click', renderProductsPage)
+}))
 const retry_other_errors = document.getElementById('retry-other-errors')
 retry_other_errors.addEventListener('click', renderProductsPage)
 const add_product_dialog = document.getElementById('add-product-dialog')
